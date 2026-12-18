@@ -141,12 +141,6 @@ class AsyncWebsocketClient:
 
         return False
 
-    async def ping(self, payload=b""):
-        if not self._open:
-            raise OSError("WebSocket is closed")
-
-        await self.write_frame(OP_PING, payload)
-
     async def close(self, code=None):
         if code is not None and self._open and self._stream is not None:
             try:
@@ -421,3 +415,12 @@ class AsyncWebsocketClient:
         else:
             raise TypeError()
         await self.write_frame(opcode, data, undo)
+
+    async def ping(self, data=b""):
+        if not self._open:
+            raise OSError("WebSocket is closed")
+        if isinstance(data, str):
+            data = bytearray(data.encode("utf-8"))
+        elif not isinstance(data, bytearray):
+            data = bytearray(data)
+        await self.write_frame(OP_PING, data)
