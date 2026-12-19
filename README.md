@@ -1,6 +1,6 @@
 [English](./docs/README.md) | [Tiếng Việt](./docs/README.vi.md)
 
-# Rozumari — Medication Box Supporting the Elderly and Patients
+# Rozumari (ローズマリー) — Medication Box Supporting the Elderly and Patients
 
 <p align="center">
   <a href="https://github.com/yuurei-labs/rozumari/releases?q=%22%40rozumari%2Fapi%22&expanded=true">
@@ -30,7 +30,7 @@ Watch the system demonstration:
 
 ## Project information
 
-- **System name:** Rozumari (ローズマリー)
+- **Hardware bill of materials:** [docs/bom.pdf](./docs/bom.pdf)
 - **Project title:** Medication Box Supporting the Elderly and Patients
 - **Course code:** 422001423801
 - **Supervisor:** M.Sc. Tran Hong Vinh
@@ -41,10 +41,6 @@ Watch the system demonstration:
 | --- | --- | --- |
 | 22653991 | Tran Tien | Software |
 | 22637811 | Dao Anh Huy | Hardware |
-
-### Why the name Rozumari?
-
-Rozumari is inspired by rosemary, a herb traditionally associated with memory and remembrance. The name reflects the system's purpose: helping people remember medication times and supporting caregivers with clearer information about medication schedules and dispensing events.
 
 ## Main capabilities
 
