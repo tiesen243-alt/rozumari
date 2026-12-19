@@ -74,7 +74,7 @@ The device observes dispensing and collection-related signals. It **does not con
 ### Notifications and real-time communication
 - Store device and system notifications with information, warning, and error levels.
 - View notification history in the mobile application.
-- Use WebSocket communication for device events and commands, and server-sent events (SSE) for supported API event streams.
+- Use WebSocket communication for real-time events and commands across the system.
 - Synchronize device information and schedules between the backend and firmware.
 
 ## System architecture
@@ -95,7 +95,7 @@ Rozumari is organized into four main layers:
 | Web | React, React Router |
 | Mobile | React Native, Expo Router, TanStack Query |
 | Firmware | MicroPython, ST7735 display, BLE, motor and sensor control |
-| Real-time | WebSocket, Server-Sent Events (SSE) |
+| Real-time | WebSocket |
 | Monorepo | Bun workspaces, Turborepo |
 | Hardware design and bill of materials | EDA project files, [bill of materials](./docs/bom.pdf) |
 
@@ -122,7 +122,6 @@ Rozumari is organized into four main layers:
 
 - Dispensing results are inferred from device sensors and interaction signals; they are not proof of medication ingestion.
 - Notification history is available in the application. Do not interpret this as confirmation that mobile push notifications or caregiver email alerts are configured.
-- Subscription and payment-related data structures may exist in the repository, but they are not presented here as a completed user-facing payment feature.
 
 ## Future work
 
