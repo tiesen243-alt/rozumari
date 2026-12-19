@@ -28,7 +28,6 @@
 
 ## Thông tin đề tài
 
-- **Danh sách linh kiện phần cứng:** [docs/bom.pdf](./bom.pdf)
 - **Tên đề tài:** Hộp thuốc hổ trợ người già và bệnh nhân
 - **Mã học phần:** 422001423801
 - **Giảng viên hướng dẫn:** ThS. Trần Hồng Vinh
@@ -112,7 +111,7 @@ Rozumari được chia thành bốn thành phần chính:
 | Firmware | MicroPython, màn hình ST7735, BLE, điều khiển động cơ và cảm biến |
 | Giao tiếp thời gian thực | WebSocket, Server-Sent Events (SSE) |
 | Quản lý monorepo | Bun workspaces, Turborepo |
-| Thiết kế phần cứng | Các tệp thiết kế EDA |
+| Thiết kế phần cứng và danh sách linh kiện | Các tệp thiết kế EDA, [danh sách linh kiện](./bom.pdf) |
 
 ## Cấu trúc dự án
 
@@ -132,16 +131,6 @@ Rozumari được chia thành bốn thành phần chính:
 ├── LICENSE
 └── README.md
 ```
-
-## Hướng dẫn phát triển
-
-Dự án sử dụng Bun và Turborepo để quản lý monorepo. Cài đặt Bun, sau đó chạy lệnh tại thư mục gốc:
-
-```bash
-bun install
-```
-
-Sử dụng các script được khai báo trong `package.json` ở thư mục gốc và từng workspace để chạy, build, lint hoặc kiểm thử ứng dụng. Việc nạp firmware và kiểm tra hoạt động phần cứng cần có bo mạch vi điều khiển cùng các linh kiện ngoại vi tương ứng.
 
 ## Phạm vi và giới hạn hiện tại
 
