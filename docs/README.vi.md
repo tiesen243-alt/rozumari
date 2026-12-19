@@ -3,11 +3,24 @@
 # Rozumari — Hộp thuốc hổ trợ người già và bệnh nhân
 
 <p align="center">
-  <a href="https://github.com/tiesen243-alt/rozumari"><img src="https://img.shields.io/github/stars/tiesen243-alt/rozumari?style=social" alt="GitHub stars"></a>
-  <a href="../LICENSE"><img src="https://img.shields.io/github/license/tiesen243-alt/rozumari" alt="Giấy phép"></a>
+  <a href="https://github.com/yuurei-labs/rozumari/releases?q=%22%40rozumari%2Fapi%22&expanded=true">
+    <img src="https://img.shields.io/github/package-json/v/yuurei-labs/rozumari?filename=apps%2Fapi%2Fpackage.json&label=%40rozumari%2Fapi" alt="Phiên bản API">
+  </a>
+  <a href="https://github.com/yuurei-labs/rozumari/releases?q=%22%40rozumari%2Fweb%22&expanded=true">
+    <img src="https://img.shields.io/github/package-json/v/yuurei-labs/rozumari?filename=apps%2Fweb%2Fpackage.json&label=%40rozumari%2Fweb" alt="Phiên bản Web">
+  </a>
+  <a href="https://github.com/yuurei-labs/rozumari/releases?q=%22%40rozumari%2Fmobile%22&expanded=true">
+    <img src="https://img.shields.io/github/package-json/v/yuurei-labs/rozumari?filename=apps%2Fmobile%2Fpackage.json&label=%40rozumari%2Fmobile" alt="Phiên bản Mobile">
+  </a>
+  <a href="https://github.com/yuurei-labs/rozumari/releases?q=%22%40rozumari%2Ffirmware%22&expanded=true">
+    <img src="https://img.shields.io/github/package-json/v/yuurei-labs/rozumari?filename=packages%2Ffirmware%2Fpackage.json&label=%40rozumari%2Ffirmware" alt="Phiên bản Firmware">
+  </a>
+  <a href="../LICENSE">
+    <img src="https://img.shields.io/github/license/yuurei-labs/rozumari" alt="Giấy phép">
+  </a>
 </p>
 
-**Rozumari** là hệ thống hộp thuốc thông minh ứng dụng IoT, được phát triển theo đề tài **“Hộp thuốc hổ trợ người già và bệnh nhân”**. Hệ thống kết hợp thiết bị nhả thuốc tự động, firmware nhúng, máy chủ backend, ứng dụng web và ứng dụng di động nhằm hỗ trợ người dùng thực hiện lịch uống thuốc, đồng thời giúp người chăm sóc theo dõi trạng thái thiết bị và kết quả nhả thuốc.
+**Rozumari** là hệ thống hộp thuốc thông minh ứng dụng IoT, được phát triển nhằm hỗ trợ người cao tuổi và bệnh nhân thực hiện lịch uống thuốc. Hệ thống kết hợp thiết bị nhả thuốc tự động, firmware nhúng, máy chủ backend, ứng dụng web và ứng dụng di động để hỗ trợ người dùng tuân thủ lịch dùng thuốc, đồng thời giúp người chăm sóc theo dõi trạng thái thiết bị và kết quả nhả thuốc.
 
 ## Video demo
 
@@ -19,6 +32,13 @@
 - **Tên đề tài:** Hộp thuốc hổ trợ người già và bệnh nhân
 - **Mã học phần:** 422001423801
 - **Giảng viên hướng dẫn:** ThS. Trần Hồng Vinh
+
+### Thành viên thực hiện
+
+| MSSV | Họ và tên | Phụ trách |
+| --- | --- | --- |
+| 22653991 | Trần Tiên | Phần mềm |
+| 22637811 | Đào Anh Huy | Phần cứng |
 
 ### Ý nghĩa tên gọi Rozumari
 
@@ -144,13 +164,6 @@ Một số hướng có thể tiếp tục nghiên cứu và phát triển:
 - **Phân tích mức độ tuân thủ:** Tổng hợp dữ liệu lịch sử để hỗ trợ người chăm sóc nhận biết các xu hướng bỏ lỡ lịch.
 
 Đây là các định hướng tương lai, không phải những chức năng đã được xác nhận là hoàn thiện trong phiên bản hiện tại.
-
-## Thành viên thực hiện
-
-| MSSV | Họ và tên | Phụ trách |
-| --- | --- | --- |
-| 22653991 | Trần Tiên | Phần mềm |
-| 22637811 | Đào Anh Huy | Phần cứng |
 
 ## Giấy phép
 
