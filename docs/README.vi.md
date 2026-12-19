@@ -87,8 +87,7 @@
 
 - Lưu thông báo từ thiết bị và hệ thống theo các mức thông tin, cảnh báo và lỗi.
 - Cung cấp lịch sử thông báo trên ứng dụng.
-- Sử dụng WebSocket để trao đổi sự kiện và lệnh với thiết bị.
-- Sử dụng Server-Sent Events (SSE) cho các luồng sự kiện API được hỗ trợ.
+- Sử dụng WebSocket làm cơ chế giao tiếp thời gian thực thống nhất giữa các thành phần của hệ thống.
 - Đồng bộ thông tin thiết bị và lịch uống thuốc giữa backend và firmware.
 
 ## Kiến trúc hệ thống
@@ -109,7 +108,7 @@ Rozumari được chia thành bốn thành phần chính:
 | Web | React, React Router |
 | Mobile | React Native, Expo Router, TanStack Query |
 | Firmware | MicroPython, màn hình ST7735, BLE, điều khiển động cơ và cảm biến |
-| Giao tiếp thời gian thực | WebSocket, Server-Sent Events (SSE) |
+| Giao tiếp thời gian thực | WebSocket |
 | Quản lý monorepo | Bun workspaces, Turborepo |
 | Thiết kế phần cứng và danh sách linh kiện | Các tệp thiết kế EDA, [danh sách linh kiện](./bom.pdf) |
 
@@ -136,7 +135,6 @@ Rozumari được chia thành bốn thành phần chính:
 
 - Kết quả nhả thuốc được xác định dựa trên cảm biến và tín hiệu tương tác của thiết bị; đây không phải bằng chứng xác nhận người dùng đã uống hoặc nuốt thuốc.
 - Hệ thống hiện có chức năng lưu và hiển thị thông báo trong ứng dụng. Không nên hiểu điều này là xác nhận rằng hạ tầng push notification hoặc email cảnh báo cho người chăm sóc đã được cấu hình đầy đủ.
-- Repository có thể chứa schema hoặc cấu trúc dữ liệu liên quan đến gói dịch vụ và thanh toán, nhưng đây không được mô tả như một chức năng thanh toán hoàn chỉnh dành cho người dùng.
 
 ## Hướng phát triển
 
