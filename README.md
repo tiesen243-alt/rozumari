@@ -30,7 +30,6 @@ Watch the system demonstration:
 
 ## Project information
 
-- **Hardware bill of materials:** [docs/bom.pdf](./docs/bom.pdf)
 - **Project title:** Medication Box Supporting the Elderly and Patients
 - **Course code:** 422001423801
 - **Supervisor:** M.Sc. Tran Hong Vinh
@@ -98,7 +97,7 @@ Rozumari is organized into four main layers:
 | Firmware | MicroPython, ST7735 display, BLE, motor and sensor control |
 | Real-time | WebSocket, Server-Sent Events (SSE) |
 | Monorepo | Bun workspaces, Turborepo |
-| Hardware design | EDA project files |
+| Hardware design and bill of materials | EDA project files, [bill of materials](./docs/bom.pdf) |
 
 ## Repository structure
 
@@ -118,16 +117,6 @@ Rozumari is organized into four main layers:
 ├── LICENSE
 └── README.md
 ```
-
-## Development
-
-The repository is a Bun/Turborepo monorepo. Install Bun first, then install the workspace dependencies from the repository root:
-
-```bash
-bun install
-```
-
-Use the scripts defined in the root and individual workspace `package.json` files to run, build, lint, and test each application. Firmware deployment and hardware behavior require the supported microcontroller board and connected peripherals.
 
 ## Current scope and limitations
 
