@@ -1,120 +1,145 @@
 # Accessibility
 
-Rozumari is a medication-management system used by patients and caregivers. Accessibility is a functional requirement: users must be able to understand schedules, medication compartments, and missed-dose or incorrect-compartment alerts.
+Rozumari (ローズマリー) is an IoT medication box and medication-management system designed to support older adults, patients, and caregivers. Accessibility is part of the product's usability and safety work: people should be able to understand medication schedules, device states, and dispensing alerts without relying on a single interaction method or sense.
+
+This document describes accessibility expectations for the web application, mobile application, embedded firmware, device interactions, notifications, and project documentation. It is a development guideline, not a claim that every interface currently conforms to every requirement.
 
 ## Scope
 
 Apply these guidelines to:
 
-- The web dashboard in `apps/web`
+- The web application in `apps/web`
 - The mobile application in `apps/mobile`
-- Shared components in `packages/ui`
-- Firmware notifications, the LCD display, buzzer, and physical compartments
-- Email and push-notification content
-- Project documentation and media
+- Shared interface components in `packages/ui`
+- Firmware and on-device interactions, including the LCD, buttons, buzzer, sensors, and physical compartments
+- Notification content and other user-facing messages
+- Project documentation, diagrams, screenshots, and demonstration media
 
-## User experience requirements
+## Core principles
 
-### Structure and navigation
+- **Perceivable:** Present important information in more than one way where practical. Do not communicate medication or device status through color or sound alone.
+- **Operable:** Make digital controls usable with supported input methods, including keyboard and assistive technology. Avoid interactions that require precise movement.
+- **Understandable:** Use familiar, consistent language for medication, compartments, schedules, and device states. Explain errors and the next useful action.
+- **Robust:** Use platform semantics and accessibility APIs so assistive technologies can identify controls, names, roles, values, and state.
 
-- Use semantic HTML for landmarks, headings, lists, tables, forms, and dialogs.
-- Give every interactive control a descriptive accessible name.
-- Preserve a logical keyboard and screen-reader reading order.
-- Do not make medication actions depend on hover, drag, or precise motion.
-- Ensure all web features are usable with a keyboard. Keep focus visible and return it to a predictable location after dialogs, menus, or actions close.
-- Avoid positive `tabindex` values.
+## Interface requirements
+
+### Structure, navigation, and focus
+
+- Use semantic HTML for page landmarks, headings, lists, tables, forms, and dialogs.
+- Give every interactive control a descriptive accessible name and the correct role and state.
+- Maintain a logical reading order and keyboard navigation order.
+- Ensure web functionality does not depend on hover, drag-and-drop, or precise pointer movement.
+- Keep keyboard focus visible. When a dialog, menu, or popover opens, move focus appropriately; when it closes, return focus to a predictable control.
+- Avoid positive `tabindex` values and do not remove focus outlines without an equivalent visible indicator.
+- Do not use an icon by itself when its meaning or action would be unclear to a screen-reader user.
 
 ### Forms and medication information
 
-- Use visible labels rather than placeholder text alone.
-- Associate validation messages with their fields using accessible descriptions or live regions.
-- Do not communicate dose status by color alone. Include text and, where useful, icons with alternative text.
-- Clearly identify medication, compartment, schedule, date, and time in labels and confirmation summaries.
-- Make destructive or sensitive actions, such as cancelling a dose or changing a caregiver, require clear confirmation.
-- Preserve a user's edits if validation fails.
+- Provide persistent visible labels; placeholder text must not be the only label.
+- Associate instructions, validation errors, and status messages with the relevant form controls.
+- Announce important dynamic updates through appropriate live regions without creating excessive announcements.
+- Identify the medication, compartment, quantity, schedule, date, and time clearly wherever they affect an action.
+- Use plain, consistent language. Avoid relying on abbreviations or color-coded labels without an explanation.
+- Preserve entered values when validation fails.
+- Ask for confirmation before destructive or consequential actions, and describe what will happen before the user confirms.
 
 ### Visual presentation
 
-- Provide sufficient contrast for text, controls, icons, and state indicators.
-- Support text resizing and browser zoom without loss of content or functionality.
-- Do not use flashing or rapidly animated content. If motion is needed, provide a non-motion alternative and respect reduced-motion preferences.
-- Use spacing and touch targets large enough for users with limited dexterity.
-- Avoid layouts that become difficult to use in small viewports or when system text size is increased.
+- Maintain sufficient contrast for text, controls, icons, borders, and status indicators.
+- Support text resizing and browser zoom without clipping content or losing functionality.
+- Allow layouts to reflow on narrow screens and when system text size is increased.
+- Use readable text sizes, adequate spacing, and touch targets suitable for users with limited dexterity.
+- Do not use flashing content or unnecessary motion. Respect the operating system's reduced-motion preference and provide a low-motion experience.
+- Do not convey success, warning, error, or dispensing status by color alone; pair color with text, shape, or a meaningful icon.
+
+### Device controls and physical interaction
+
+- Make buttons and physical controls distinguishable by position, shape, label, or other consistent cues where feasible.
+- Avoid requiring users to press and hold, perform rapid sequences, or use fine motor movements unless essential to safe operation.
+- Provide clear feedback when a physical input is accepted, rejected, or unavailable.
+- Ensure compartment labels and instructions are understandable and remain associated with the correct compartment.
+- Consider reach, viewing angle, lighting, and the possibility that a user may have reduced vision, hearing, or dexterity.
+- Do not imply that a compartment sensor or dispensing event confirms that a person has swallowed the medication.
 
 ### Audio and device alerts
 
-- Never rely on sound as the only reminder or alert mechanism.
-- Provide a visible or haptic notification for every audible medication reminder where the platform supports it.
-- Do not allow repeated alerts to be unexpectedly loud or difficult to stop.
-- Make buzzer patterns distinguishable and document their meaning. Also show the same information on the LCD.
-- On-device text should be concise, high contrast, and readable at an appropriate viewing distance.
-- Where possible, allow alert and reminder styles to be configured by users or caregivers.
+- Never use sound as the only way to communicate a reminder, warning, or error.
+- Pair audible reminders with visible information on the device or in the application where supported.
+- Make buzzer patterns distinguishable and document their meaning. Avoid patterns that are unnecessarily long, startling, or difficult to stop.
+- Keep LCD messages concise, high-contrast, and readable at the expected viewing distance.
+- Where the platform supports it, provide configurable alert volume, notification behavior, or haptic alternatives.
+- Ensure critical information remains available after an alert ends, rather than disappearing before the user can read it.
 
-### Notifications
+### Notifications and messages
 
 - Use concise, specific notification titles and messages.
-- State the patient or profile, compartment, medication, and required action where applicable.
-- Avoid alarms that imply an action occurred when only a reminder or failed synchronization occurred.
-- Preserve a text-only equivalent for visual notification content.
+- State the relevant medication, compartment, scheduled time, device, and required action when applicable and safe to disclose.
+- Distinguish a reminder from a confirmed device event, a dispensing failure, or a synchronization problem.
+- Provide a text equivalent for information conveyed through an image, icon, or sound.
+- Avoid wording that suggests medication was taken when the system only observed a dispensing or collection-related event.
+- Do not expose sensitive medication details on a lock screen unless the user-facing product provides an appropriate privacy setting.
 
-## Development checklist
+## Implementation checklist
 
-Before merging a change that affects user-facing behavior:
+Before merging a change that affects a user-facing interface or device interaction:
 
-- [ ] Run automated accessibility checks for web changes.
-- [ ] Test keyboard-only navigation and visible focus states.
-- [ ] Test at 200% zoom and at common mobile text sizes.
+- [ ] Check semantic structure, accessible names, roles, values, and states.
+- [ ] Test web flows using only a keyboard and verify visible focus.
+- [ ] Test text resizing and browser zoom, including at 200%.
 - [ ] Test with screen readers available on supported platforms.
-- [ ] Verify labels, names, roles, states, and validation messages.
-- [ ] Check that every status is available without relying on color.
-- [ ] Verify that dialogs, menus, and popovers manage and restore focus.
-- [ ] Verify that audio reminders have a visual and, where supported, haptic equivalent.
-- [ ] Check that notifications remain understandable when read aloud or viewed in notification history.
-- [ ] Review firmware LCD text, timers, and buzzer patterns in low-vision and noisy environments.
-- [ ] Test with reduced motion and no animation enabled.
-- [ ] Confirm that documentation and diagrams include useful text alternatives.
+- [ ] Verify that errors and dynamic status updates are associated with the relevant controls and announced appropriately.
+- [ ] Verify that status is not communicated by color or sound alone.
+- [ ] Check dialog, menu, and popover focus management.
+- [ ] Check reduced-motion behavior and avoid unnecessary animation.
+- [ ] Verify that device alerts have a visible equivalent and remain understandable after the sound ends.
+- [ ] Review LCD text, physical controls, compartment cues, and buzzer patterns in realistic lighting and noise conditions.
+- [ ] Check documentation images, diagrams, and videos for useful text alternatives, captions, or transcripts.
 
 ## Testing guidance
 
 ### Web
 
-Use browser accessibility tooling and assistive technology for manual verification. Automated tooling can catch missing names and structural issues, but it cannot replace keyboard and screen-reader testing.
+Use browser accessibility tools for automated checks, then manually test with a keyboard and screen reader. Automated tools can identify some structural and naming problems, but they do not establish that a workflow is understandable or usable.
 
-At minimum, verify:
+Prioritize these flows:
 
 1. Sign-in and account recovery
-2. Medication schedule creation and editing
-3. Compartment configuration
-4. Missed-dose and incorrect-compartment alerts
-5. Caregiver notification settings
-6. Adherence history and filtering
-7. Confirmation and error dialogs
+2. Creating and editing medication schedules
+3. Configuring devices and compartments
+4. Reviewing dispensing status and schedule progress
+5. Reading notifications and notification history
+6. Handling confirmation, validation, and error dialogs
 
 ### Mobile
 
-Test VoiceOver and TalkBack when the relevant platform APIs are available. Verify dynamic text sizing, screen-reader focus order, button labels, notification handling, and controls with a screen-reader enabled.
+Test with VoiceOver and TalkBack on supported devices. Verify screen-reader reading order, control labels, dynamic text sizing, touch target size, focus behavior, and the accessibility of notification content and actions.
 
 ### Firmware and hardware
 
-Perform hands-on testing for:
+Perform hands-on checks for:
 
-- LCD visibility in low light and direct sunlight
-- Display readability for users with low vision
-- Buzzer audibility and volume ranges
-- Tactile and visual compartment-state cues
-- Operation without reliance on a single sense
-- Safe behavior when a reminder is missed or synchronization fails
+- LCD readability in low light and direct sunlight
+- Text size, contrast, and viewing angle
+- Button identification and ease of operation
+- Buzzer audibility and whether its patterns are distinguishable
+- Clear visual and physical identification of compartments
+- Feedback when dispensing, collection, or synchronization fails
+- Safe and understandable behavior when a reminder is missed
+
+Test with people who represent the intended range of users where practical. A desk-based review cannot fully assess physical accessibility.
 
 ## Content and media
 
-- Use meaningful link text; do not use “click here.”
-- Provide concise alt text for informative images and blank alt text for decorative images.
-- Add captions and transcripts for instructional or notification videos.
-- Do not rely only on diagrams or screenshots to convey project setup or safety instructions.
-- When reporting accessibility barriers in issues or discussions, include platform, assistive technology, browser or app version, and steps to reproduce.
+- Use descriptive link text rather than phrases such as “click here.”
+- Provide concise alternative text for informative images; use empty alternative text for purely decorative images.
+- Add captions and transcripts to instructional or demonstration videos when speech or meaningful audio is present.
+- Do not rely on diagrams, screenshots, or color coding alone to explain setup, medication handling, or safety behavior.
+- Write instructions in short, direct sentences and explain technical terms when they are necessary.
+- When reporting an accessibility barrier, include the affected application or device, platform and version, assistive technology (if used), steps to reproduce, and the expected versus actual behavior. Do not include personal or sensitive medication information.
 
-## Standards
+## Standards and limitations
 
-Where applicable, the project aims to meet WCAG 2.2 AA for web content and relevant platform accessibility guidance for mobile and embedded-device interfaces.
+For web content, the project uses **WCAG 2.2 Level AA** as a design and testing target. Mobile interfaces should also follow the relevant Android and iOS accessibility guidance. Embedded-device requirements need to be assessed in the context of the physical display and controls.
 
-Accessibility requirements may change for a physical medical-adjacent device. Safety-critical behavior should be reviewed with caregivers and intended users before release. An accessible interface does not ensure safe behavior without appropriate testing, validation, and failure-handling plans.
+These targets do not mean that Rozumari is certified or fully conformant. Accessibility should be reviewed continuously as interfaces and hardware evolve. Because the system is used for medication-related tasks, safety-critical behavior must also be evaluated with intended users and caregivers. An accessible interface does not by itself guarantee correct dispensing, medication adherence, or safe clinical use.
