@@ -3,11 +3,24 @@
 # Rozumari — Medication Box Supporting the Elderly and Patients
 
 <p align="center">
-  <a href="https://github.com/tiesen243-alt/rozumari"><img src="https://img.shields.io/github/stars/tiesen243-alt/rozumari?style=social" alt="GitHub stars"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/github/license/tiesen243-alt/rozumari" alt="License"></a>
+  <a href="https://github.com/yuurei-labs/rozumari/releases?q=%22%40rozumari%2Fapi%22&expanded=true">
+    <img src="https://img.shields.io/github/package-json/v/yuurei-labs/rozumari?filename=apps%2Fapi%2Fpackage.json&label=%40rozumari%2Fapi" alt="Version API">
+  </a>
+  <a href="https://github.com/yuurei-labs/rozumari/releases?q=%22%40rozumari%2Fweb%22&expanded=true">
+    <img src="https://img.shields.io/github/package-json/v/yuurei-labs/rozumari?filename=apps%2Fweb%2Fpackage.json&label=%40rozumari%2Fweb" alt="Version Web">
+  </a>
+  <a href="https://github.com/yuurei-labs/rozumari/releases?q=%22%40rozumari%2Fmobile%22&expanded=true">
+    <img src="https://img.shields.io/github/package-json/v/yuurei-labs/rozumari?filename=apps%2Fmobile%2Fpackage.json&label=%40rozumari%2Fmobile" alt="Version Mobile">
+  </a>
+  <a href="https://github.com/yuurei-labs/rozumari/releases?q=%22%40rozumari%2Ffirmware%22&expanded=true">
+    <img src="https://img.shields.io/github/package-json/v/yuurei-labs/rozumari?filename=packages%2Ffirmware%2Fpackage.json&label=%40rozumari%2Ffirmware" alt="Version Firmware">
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/github/license/yuurei-labs/rozumari" alt="License">
+  </a>
 </p>
 
-Rozumari is an IoT-based medication management and dispensing system developed under the project title **“Hộp thuốc hổ trợ người già và bệnh nhân”** (Medication Box Supporting the Elderly and Patients). It combines an automated pillbox, embedded firmware, a backend service, and web and mobile applications to help users follow prescribed medication schedules and let caregivers monitor device and dispensing status.
+Rozumari is an IoT-based medication management and dispensing system developed to support elderly people and patients in following their medication schedules. It combines an automated pillbox, embedded firmware, a backend service, and web and mobile applications to help users follow prescribed schedules and let caregivers monitor device and dispensing status.
 
 ## Demo
 
@@ -18,9 +31,16 @@ Watch the system demonstration:
 ## Project information
 
 - **System name:** Rozumari (ローズマリー)
-- **Project title:** Hộp thuốc hổ trợ người già và bệnh nhân
+- **Project title:** Medication Box Supporting the Elderly and Patients
 - **Course code:** 422001423801
 - **Supervisor:** M.Sc. Tran Hong Vinh
+
+### Team members
+
+| Student ID | Name | Responsibility |
+| --- | --- | --- |
+| 22653991 | Tran Tien | Software |
+| 22637811 | Dao Anh Huy | Hardware |
 
 ### Why the name Rozumari?
 
@@ -122,13 +142,6 @@ Use the scripts defined in the root and individual workspace `package.json` file
 ## Future work
 
 Potential improvements include more reliable pill identification, automatic inventory measurement, voice interaction, support for multiple patient profiles per device, and richer adherence analytics. These are future directions rather than claims about currently implemented features.
-
-## Team
-
-| Student ID | Name | Responsibility |
-| --- | --- | --- |
-| 22653991 | Tran Tien | Software |
-| 22637811 | Dao Anh Huy | Hardware |
 
 ## License
 
