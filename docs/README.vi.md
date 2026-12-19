@@ -1,6 +1,6 @@
 [English](../README.md) | [Tiếng Việt](./README.vi.md)
 
-# Rozumari — Hộp thuốc hổ trợ người già và bệnh nhân
+# Rozumari (ローズマリー) — Hộp thuốc hổ trợ người già và bệnh nhân
 
 <p align="center">
   <a href="https://github.com/yuurei-labs/rozumari/releases?q=%22%40rozumari%2Fapi%22&expanded=true">
@@ -28,7 +28,7 @@
 
 ## Thông tin đề tài
 
-- **Tên hệ thống:** Rozumari (ローズマリー)
+- **Danh sách linh kiện phần cứng:** [docs/bom.pdf](./bom.pdf)
 - **Tên đề tài:** Hộp thuốc hổ trợ người già và bệnh nhân
 - **Mã học phần:** 422001423801
 - **Giảng viên hướng dẫn:** ThS. Trần Hồng Vinh
@@ -39,10 +39,6 @@
 | --- | --- | --- |
 | 22653991 | Trần Tiên | Phần mềm |
 | 22637811 | Đào Anh Huy | Phần cứng |
-
-### Ý nghĩa tên gọi Rozumari
-
-Rozumari lấy cảm hứng từ cây hương thảo (rosemary), loài cây thường gắn liền với trí nhớ và sự ghi nhớ. Tên gọi thể hiện mục tiêu của hệ thống: hỗ trợ người dùng ghi nhớ thời điểm uống thuốc, đồng thời cung cấp thông tin rõ ràng hơn để người chăm sóc theo dõi lịch trình và trạng thái nhả thuốc.
 
 ## Các chức năng chính
 
