@@ -14,14 +14,14 @@ from lib.constants import (
     SERVO01,
     SERVO10,
     SERVO11,
-    STEPPER_DISCARD,
-    STEPPER_DRAWER,
 )
 from lib.i18n import translate as _t
 from lib.logger import Logger
-from lib.picozero import Servo, Speaker, Stepper
+from lib.picozero import Servo, Speaker
 from lib.singleton import Singleton
 from modules.button import Button
+from modules.steppers import Steppers
+from tasks.display_task import DisplayTask
 
 try:
     from typing import Literal, TypedDict
@@ -47,6 +47,7 @@ class Drop(Singleton):
         self._logger = Logger("Drop")
         self._config = Config()
         self._api = Api()
+        self._display_task = DisplayTask()
 
         self._servos: dict[str, Servo] = {
             "0-0": Servo(SERVO00),
@@ -54,9 +55,7 @@ class Drop(Singleton):
             "1-0": Servo(SERVO10),
             "1-1": Servo(SERVO11),
         }
-
-        self._stepper_drawer = Stepper(STEPPER_DRAWER)
-        self._stepper_discard = Stepper(STEPPER_DISCARD)
+        self._steppers = Steppers()
 
         self._sensor_drop = Pin(SENSOR_DROP, Pin.IN, Pin.PULL_UP)
         self._sensor_check = Pin(SENSOR_CHECK, Pin.IN, Pin.PULL_UP)
@@ -86,7 +85,7 @@ class Drop(Singleton):
         open_timeout = int(self._config.timeout.get("open", 10))
         close_timeout = int(self._config.timeout.get("close", 10))
 
-        for item in items:
+        for index, item in enumerate(items):
             slot = str(item.get("slot", ""))
             medicine = str(item.get("medicine", "Unknown"))
             quantity = int(item.get("quantity", 1))
@@ -94,6 +93,10 @@ class Drop(Singleton):
 
             self._drop_count = 0
             success = await self._dispense_slot(slot, quantity, drop_timeout)
+            self._display_task.render_item_status(
+                index,
+                "success" if success else "failed",
+            )
 
             if self._drop_count > 0:
                 self._dispensed_items.append(
@@ -154,14 +157,14 @@ class Drop(Singleton):
             )
 
         self._logger.info("Opening drawer...")
-        self._stepper_drawer.rotate(1 / 4, direction="cw")
+        self._steppers.open("drawer")
         await asyncio.sleep_ms(300)
 
         self._logger.info(f"Waiting up to {open_timeout}s for user to take medicine...")
         await self._wait_for_user_or_timeout(open_timeout)
 
         self._logger.info("Closing drawer...")
-        self._stepper_drawer.rotate(1 / 4, direction="ccw")
+        self._steppers.close("drawer")
         await asyncio.sleep_ms(300)
 
         self._logger.info(
@@ -172,7 +175,7 @@ class Drop(Singleton):
         self._sensor_check.irq(trigger=DROP_IRQ_TRIGGER, handler=self._on_pill_check)
 
         try:
-            self._stepper_discard.rotate(1 / 8, direction="cw")
+            self._steppers.open("discard")
 
             start_check_ms = time.ticks_ms()
             close_timeout_ms = close_timeout * 1000
@@ -181,7 +184,7 @@ class Drop(Singleton):
                 if self._check_detected or self._sensor_check.value() == 0:
                     msg = _t("notify_untaken")
                     self._logger.error(msg)
-                    self._stepper_discard.rotate(1 / 8, direction="ccw")
+                    self._steppers.close("discard")
 
                     if schedule_id:
                         await self._update_schedule_status(schedule_id, "failed")
@@ -205,7 +208,7 @@ class Drop(Singleton):
         self._logger.info(
             "No left-over pills detected. Closing discard gate (1/16, ccw)..."
         )
-        self._stepper_discard.rotate(1 / 8, direction="ccw")
+        self._steppers.close("discard")
 
         if self.optional_failures:
             msg = _t("notify_optional_failures", count=len(self.optional_failures))
