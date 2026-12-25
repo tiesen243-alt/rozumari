@@ -17,6 +17,7 @@ _TRANSLATIONS = {
         "lcd_reconnecting_ws": "Reconnecting...",
         "lcd_ws_failed": "Connection failed",
         "lcd_ws_lost": "Connection lost",
+        "lcd_wifi_lost": "WiFi connection lost",
         # Status
         "status_pending": "pending",
         "status_processing": "processing",
@@ -93,6 +94,7 @@ _TRANSLATIONS = {
         "lcd_reconnecting_ws": "Dang ket noi lai...",
         "lcd_ws_failed": "Ket noi that bai",
         "lcd_ws_lost": "Mat ket noi",
+        "lcd_wifi_lost": "Mat ket noi WiFi",
         # Status
         "status_pending": "cho",
         "status_processing": "dang chay",

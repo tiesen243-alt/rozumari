@@ -44,6 +44,7 @@ class DisplayTask(Singleton):
 
     def layout(self) -> None:
         self._lcd.fill(ST7735.BLACK)
+        self._is_dialog = False
 
         device = Config().device
         name = str(device.get("name") or device.get("model") or "Rozumari")
@@ -91,8 +92,6 @@ class DisplayTask(Singleton):
         )
 
     def close_dialog(self) -> None:
-        self._is_dialog = False
-
         task = self._dialog_task
         self._dialog_task = None
         if task is not None and task is not asyncio.current_task():
@@ -186,6 +185,7 @@ class DisplayTask(Singleton):
         self._lcd.text(
             pos=(0, 60), text=_t("lcd_generating_qr"), color=ST7735.CYAN, center=True
         )
+        self._is_dialog = True
 
         matrix = await self._gen_link_qr.execute()
         if not matrix:

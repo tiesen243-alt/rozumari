@@ -168,6 +168,7 @@ class SubcribeTask(Singleton):
                 return
 
             self._show_info_dialog(_t(self.MESSAGES[action]), action != "drop")
+            await self._emit({"type": "info", "content": _t(self.MESSAGES[action])})
 
             if action == "led":
                 value = int(command.get("payload", "0"))
@@ -327,7 +328,7 @@ class SubcribeTask(Singleton):
 
         if client is not None:
             try:
-                await client.send(json.dumps(payload))
+                await client.send(json.dumps({"action": "message", "payload": payload}))
                 return
             except Exception as e:
                 self._logger.error(f"Emit failed: {e}")

@@ -4,6 +4,7 @@ from time import sleep_ms, ticks_diff, ticks_ms
 from network import WLAN, hostname
 
 from lib.config import Config
+from lib.i18n import translate as _t
 from lib.logger import Logger
 from lib.singleton import Singleton
 from tasks.display_task import DisplayTask
@@ -60,6 +61,13 @@ class WiFi(Singleton):
         while True:
             if not self._wlan.isconnected():
                 level = 0
+                self._display_task._lcd.text(
+                    pos=(0, 120),
+                    text=_t("lcd_wifi_lost"),
+                    color=self._display_task._lcd.WHITE,
+                    center=True,
+                )
+
             else:
                 rssi = self._wlan.status("rssi")
                 level = (
