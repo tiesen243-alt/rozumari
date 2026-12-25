@@ -1,10 +1,17 @@
 import { Button } from '@rozumari/ui/components/button'
+import { Icon } from '@rozumari/ui/components/icons'
+import { Typography } from '@rozumari/ui/components/typography'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
 
 import { usePillBox } from '@/components/pill-boxes/_context'
 
 const COMMANDS = ['toggle_box', 'toggle_discard', 'sync_schedule'] as const
+const COMMAND_ICONS = {
+  toggle_box: 'Box',
+  toggle_discard: 'Trash',
+  sync_schedule: 'RefreshCw',
+} as const
 
 export const CommandButtons: React.FC = () => {
   const { t } = useTranslation('pill-box')
@@ -30,7 +37,14 @@ export const CommandButtons: React.FC = () => {
           disabled={!wsConnected}
           onPress={() => sendCommand(action)}
         >
-          {t(`details.commands.${action}`)}
+          <Icon
+            name={COMMAND_ICONS[action]}
+            className='size-3.5'
+            data-icon='inline-start'
+          />
+          <Typography className='text-xs'>
+            {t(`details.commands.${action}`)}
+          </Typography>
         </Button>
       ))}
     </View>

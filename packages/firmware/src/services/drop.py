@@ -87,6 +87,14 @@ class Drop(Singleton):
         open_timeout = int(self._config.timeout.get("open", 10))
         close_timeout = int(self._config.timeout.get("close", 10))
 
+        if self._steppers.get_angle("discard") >= 300:
+            self._logger.info("Discard gate is open; closing it before dispensing.")
+            self._steppers.close("discard")
+
+        if self._steppers.get_angle("drawer") >= 60:
+            self._logger.info("Drawer is open; closing it before dispensing.")
+            self._steppers.close("drawer")
+
         for index, item in enumerate(items):
             slot = str(item.get("slot", ""))
             medicine = str(item.get("medicine", "Unknown"))

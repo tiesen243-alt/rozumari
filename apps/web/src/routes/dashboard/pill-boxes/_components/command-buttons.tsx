@@ -3,11 +3,12 @@ import type { DeviceId } from '@rozumari/contract/device/schemas/device.schema'
 
 import { Button } from '@rozumari/ui/components/button'
 import { ButtonGroup } from '@rozumari/ui/components/button-group'
+import { BoxIcon, TrashIcon } from '@rozumari/ui/components/icons'
 
 import { usePillBox } from '@/routes/dashboard/pill-boxes/_components/_context'
 import { DropPillButton } from '@/routes/dashboard/pill-boxes/_components/drop-pill-button'
 
-export const DeviceCommandButtons: React.FC<{
+export const CommandButtons: React.FC<{
   id: DeviceId
   compartments: readonly CompartmentSchema[]
 }> = ({ id, compartments }) => {
@@ -25,7 +26,7 @@ export const DeviceCommandButtons: React.FC<{
         disabled={!wsConnected}
         onClick={() => sendCommand('toggle_box')}
       >
-        Toggle box
+        <BoxIcon data-icon='inline-start' /> Toggle box
       </Button>
 
       <Button
@@ -33,7 +34,7 @@ export const DeviceCommandButtons: React.FC<{
         disabled={!wsConnected}
         onClick={() => sendCommand('toggle_discard')}
       >
-        Toggle discard
+        <TrashIcon data-icon='inline-start' /> Toggle discard
       </Button>
 
       <DropPillButton id={id} compartments={compartments} />
