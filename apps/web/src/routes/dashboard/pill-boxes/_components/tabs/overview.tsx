@@ -3,7 +3,7 @@ import { Typography } from '@rozumari/ui/components/typography'
 
 import { usePillBox } from '@/routes/dashboard/pill-boxes/_components/_context'
 import { CompartmentCard } from '@/routes/dashboard/pill-boxes/_components/compartment-card'
-import { DropPillButton } from '@/routes/dashboard/pill-boxes/_components/drop-pill-button'
+import { DeviceCommandButtons } from '@/routes/dashboard/pill-boxes/_components/device-command-buttons'
 
 export const OverviewTab: React.FC = () => {
   const { device } = usePillBox()
@@ -11,7 +11,9 @@ export const OverviewTab: React.FC = () => {
 
   return (
     <TabsContent value='overview'>
-      <div className='mt-4 mb-3 flex items-end justify-between'>
+      <div
+        className='mt-4 mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'
+      >
         <div>
           <Typography variant='h3' className='text-base'>
             Medication compartments
@@ -21,7 +23,10 @@ export const OverviewTab: React.FC = () => {
           </Typography>
         </div>
 
-        <DropPillButton id={device.id} compartments={device.compartments} />
+        <DeviceCommandButtons
+          id={device.id}
+          compartments={device.compartments}
+        />
       </div>
 
       <div className='grid gap-3 sm:grid-cols-2 xl:grid-cols-4'>
