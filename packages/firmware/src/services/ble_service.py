@@ -69,12 +69,7 @@ class BleService(Singleton):
             wlan.disconnect()
             time.sleep_ms(200)
 
-        for _ssid, _, __, rssi, ___, hidden in wlan.scan():
-            _ssid = _ssid.decode("utf-8", "ignore") or "<Hidden>"
-            print(f"{_ssid:<24} {rssi:>6} {hidden!s:>7}")
-
         wlan.connect(ssid, password)
-
         start_ms = time.ticks_ms()
         timeout_ms = timeout_s * 1000
 
