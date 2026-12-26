@@ -4,8 +4,10 @@ from time import sleep_ms, ticks_diff, ticks_ms
 from network import WLAN, hostname
 
 from lib.config import Config
+from lib.i18n import translate as _t
 from lib.logger import Logger
 from lib.singleton import Singleton
+from tasks.display_task import DisplayTask
 
 
 class WiFi(Singleton):
@@ -15,6 +17,7 @@ class WiFi(Singleton):
         self._wlan = WLAN(mode)
         self._config = Config().wifi
         self._logger = Logger("WiFi")
+        self._display_task = DisplayTask()
 
     async def connect(
         self,
@@ -53,6 +56,34 @@ class WiFi(Singleton):
         if self._wlan.active():
             self._wlan.active(False)
             sleep_ms(500)
+
+    async def monitor(self):
+        while True:
+            if not self._wlan.isconnected():
+                level = 0
+                self._display_task._lcd.text(
+                    pos=(0, 120),
+                    text=_t("lcd_wifi_lost"),
+                    color=self._display_task._lcd.WHITE,
+                    center=True,
+                )
+
+            else:
+                rssi = self._wlan.status("rssi")
+                level = (
+                    4
+                    if rssi >= -50
+                    else 3
+                    if rssi >= -60
+                    else 2
+                    if rssi >= -70
+                    else 1
+                    if rssi >= -80
+                    else 0
+                )
+
+            self._display_task.render_wifi(level)
+            await asyncio.sleep(2)
 
     @property
     def is_connected(self) -> bool:

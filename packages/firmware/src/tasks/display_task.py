@@ -44,6 +44,7 @@ class DisplayTask(Singleton):
 
     def layout(self) -> None:
         self._lcd.fill(ST7735.BLACK)
+        self._is_dialog = False
 
         device = Config().device
         name = str(device.get("name") or device.get("model") or "Rozumari")
@@ -91,14 +92,76 @@ class DisplayTask(Singleton):
         )
 
     def close_dialog(self) -> None:
-        self._is_dialog = False
-
         task = self._dialog_task
         self._dialog_task = None
         if task is not None and task is not asyncio.current_task():
             task.cancel()
 
         self.layout()
+
+    def render_items(self, items: list[dict], start_y: int = 30, max_items: int = 5):
+        horizontal_padding = 12
+        text_width = self._lcd.size()[0] - horizontal_padding * 2
+
+        for index, item in enumerate(items[:max_items]):
+            y = start_y + index * 10
+            name = item.get("medicine") or "-"
+            quantity = item.get("quantity")
+
+            label = str(name)
+            if quantity is not None:
+                label = f"{label} x{quantity}"
+
+            self._lcd.text(
+                pos=(horizontal_padding, y),
+                text=f"{item.get('slot', '-')}: {label}"[: text_width // 8],
+                color=ST7735.WHITE,
+            )
+
+        remaining = len(items) - max_items
+        if remaining > 0:
+            self._lcd.text(
+                pos=(0, start_y + max_items * 10),
+                text=f"+{remaining} more",
+                color=ST7735.YELLOW,
+                center=True,
+            )
+
+    def render_item_status(
+        self,
+        index: int,
+        status: "Literal['success', 'failed']",
+        start_y: int = 45,
+    ):
+        x = self._lcd.size()[0] - 20
+        y = start_y + index * 10
+
+        self._lcd.fill_rect(
+            pos=(x, y),
+            size=(12, 8),
+            color=ST7735.BLACK,
+        )
+
+        self._lcd.text(
+            pos=(x, y),
+            text="+" if status == "success" else "-",
+            color=ST7735.GREEN if status == "success" else ST7735.RED,
+        )
+
+    def render_wifi(self, level: int):
+        if self._is_dialog:
+            return
+
+        heights = [8, 9, 10, 11]
+        bar_width = 4
+        gap = 2
+
+        for i, height in enumerate(heights):
+            self._lcd.fill_rect(
+                pos=(134 + i * (bar_width + gap), 10 + 14 - height),
+                size=(bar_width, height),
+                color=ST7735.GREEN if i < level else ST7735.GRAY,
+            )
 
     async def execute(self) -> None:
         last_gc_ms = time.ticks_ms()
@@ -122,6 +185,7 @@ class DisplayTask(Singleton):
         self._lcd.text(
             pos=(0, 60), text=_t("lcd_generating_qr"), color=ST7735.CYAN, center=True
         )
+        self._is_dialog = True
 
         matrix = await self._gen_link_qr.execute()
         if not matrix:
@@ -263,34 +327,6 @@ class DisplayTask(Singleton):
                 self._lcd.text(pos=(124, y), text=f"| {quantity}", color=ST7735.WHITE)
 
                 y += row_height
-
-    def render_items(self, items: list[dict], start_y: int = 30, max_items: int = 5):
-        horizontal_padding = 12
-        text_width = self._lcd.size()[0] - horizontal_padding * 2
-
-        for index, item in enumerate(items[:max_items]):
-            y = start_y + index * 10
-            name = item.get("medicine") or "-"
-            quantity = item.get("quantity")
-
-            label = str(name)
-            if quantity is not None:
-                label = f"{label} x{quantity}"
-
-            self._lcd.text(
-                pos=(horizontal_padding, y),
-                text=f"{item.get('slot', '-')}: {label}"[: text_width // 8],
-                color=ST7735.WHITE,
-            )
-
-        remaining = len(items) - max_items
-        if remaining > 0:
-            self._lcd.text(
-                pos=(0, start_y + max_items * 10),
-                text=f"+{remaining} more",
-                color=ST7735.YELLOW,
-                center=True,
-            )
 
     def _draw_qr_matrix(self, matrix: list[list[bool]]) -> None:
         self._lcd.fill(ST7735.BLACK)
